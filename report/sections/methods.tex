@@ -1,0 +1,25 @@
+% !TEX root = ../main.tex
+\section{Methods}
+
+\subsection{Architectures}
+All models map a $12\times1000$ input to five logits and are trained with sigmoid outputs, one per finding.
+
+\textbf{1-D CNN.} Five convolutional blocks (two $k{=}7$ convolutions with batch normalization and ReLU, then stride-2 max-pooling), widths growing from 56 to a cap of 144 channels, followed by global average pooling and a linear head. The receptive field grows geometrically with depth, matching the local-morphology structure of ECG (QRS shape, ST elevation).
+
+\textbf{BiLSTM.} A three-layer strided convolutional stem downsamples the signal from 1000 to 125 steps, followed by a two-layer bidirectional LSTM (hidden size 160) and mean pooling over time. The stem is standard practice for raw biosignals: without it the LSTM must backpropagate through 1000 steps, which is slow and gradient-unstable.
+
+\textbf{Transformer.} The same three-layer convolutional stem (to $d_{\text{model}}{=}160$), sinusoidal positional encoding, three pre-norm encoder layers (4 heads, feed-forward width 320), mean pooling, and a linear head. Giving the RNN and Transformer the \emph{identical} stem is deliberate: the comparison then isolates recurrence versus self-attention rather than differences in tokenization.
+
+\subsection{Fairness protocol}
+Only the architecture varies; everything below is held identical.
+\begin{enumerate}
+\item \textbf{Data}: same records, folds, preprocessing, and normalization statistics.
+\item \textbf{Capacity}: widths tuned so all three models land within 3\% of a 1.0M-parameter budget (CNN 1{,}001{,}349; BiLSTM 971{,}141; Transformer 993{,}765).
+\item \textbf{Optimization}: AdamW \cite{loshchilov2019} with cosine annealing \cite{loshchilov2017}, batch size 128, at most 40 epochs.
+\item \textbf{Loss}: binary cross-entropy with per-class positive weights computed from training-fold frequencies (HYP weight 7.06), addressing the imbalance identically for all models.
+\item \textbf{Model selection}: early stopping on \emph{validation} macro-AUROC (patience 8). The test fold is used exactly once per run, with the best-validation checkpoint.
+\item \textbf{Seeds}: three seeds per architecture; results are reported as mean $\pm$ standard deviation.
+\end{enumerate}
+
+\subsection{Equal-budget hyperparameter search}
+Identical settings are not the same as identical \emph{effort}: hyperparameter-sensitive architectures (Transformers in particular) can look worse than they are if they receive less tuning. I therefore report two protocols. Under the \emph{shared} protocol, all models use the same defaults (lr $10^{-3}$, dropout 0.3, weight decay $10^{-4}$). Under the \emph{tuned} protocol, every architecture receives the same 12 candidate configurations, sampled once from a shared grid (learning rate log-uniform in $[10^{-4}, 3{\times}10^{-3}]$; dropout in $\{0.1,\dots,0.5\}$; weight decay log-uniform in $[10^{-5},10^{-3}]$), evaluated with a shortened 14-epoch budget, and selected on validation macro-AUROC only. Capacity is not searched, keeping the parameter budget fixed. The selected configurations are then run at the full budget with three seeds. All searches independently preferred a higher learning rate than the shared default: CNN $2.2{\times}10^{-3}$ (dropout 0.3), BiLSTM and Transformer both $1.6{\times}10^{-3}$ (dropout 0.4).

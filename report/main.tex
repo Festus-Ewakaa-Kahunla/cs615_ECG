@@ -1,0 +1,39 @@
+% IEEE MLSP author kit (mlspconf.sty + IEEEbib.bst).
+% Course report: not anonymized.
+\documentclass{article}
+\usepackage{amsmath,graphicx,mlspconf}
+\usepackage{amssymb,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+% MLSP requires the title completely capitalized.
+\title{A CONTROLLED COMPARISON OF CNN, RNN, AND TRANSFORMER ARCHITECTURES\\
+FOR MULTI-LABEL ECG DIAGNOSIS ON PTB-XL}
+
+\name{Festus Kahunla}
+\address{College of Engineering, Department of Computer Science\\Drexel University}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{keywords}
+ECG classification, PTB-XL, convolutional neural networks, recurrent neural networks, transformers
+\end{keywords}
+
+\input{sections/introduction}
+\input{sections/related-work}
+\input{sections/dataset}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+{\small
+\bibliographystyle{IEEEbib}
+\bibliography{references}}
+
+\end{document}

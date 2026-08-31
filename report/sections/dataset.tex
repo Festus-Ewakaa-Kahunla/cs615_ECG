@@ -1,0 +1,18 @@
+% !TEX root = ../main.tex
+\section{Dataset}
+PTB-XL v1.0.3 contains 21{,}799 records. Each record is 10\,s of 12-lead ECG; I use the 100\,Hz version, giving a $12\times1000$ array per record. Diagnostic SCP codes are mapped to the five superclasses via the dataset's statement table; a record may carry several labels (mean 1.27 labels per record). Table~\ref{tab:classes} shows the class distribution, which is imbalanced: HYP has 3.6$\times$ fewer records than NORM. My label pipeline reproduces the reference counts exactly and verifies zero patient overlap between training and test folds.
+
+\begin{table}[t]
+\centering
+\caption{Records per superclass (multi-label; 21{,}799 records total).}
+\label{tab:classes}
+\begin{tabular}{lccccc}
+\toprule
+ & NORM & MI & STTC & CD & HYP \\
+\midrule
+records & 9{,}514 & 5{,}469 & 5{,}235 & 4{,}898 & 2{,}649 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I use the official folds: 1--8 for training, 9 for validation, 10 for test. Following the benchmark protocol, 411 records with no diagnostic superclass are excluded, leaving 17{,}084 / 2{,}146 / 2{,}158 records. Signals are z-scored per lead using training-fold statistics only, applied unchanged to validation and test.

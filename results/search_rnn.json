@@ -1,0 +1,96 @@
+{
+  "model": "rnn",
+  "trials": [
+    {
+      "learningRate": 0.0008727093859002807,
+      "dropout": 0.3,
+      "weightDecay": 1.2076665792328136e-05,
+      "valAuroc": 0.9282474684009193,
+      "bestEpoch": 13
+    },
+    {
+      "learningRate": 0.00010578237701278464,
+      "dropout": 0.2,
+      "weightDecay": 0.0004231949517477533,
+      "valAuroc": 0.9095181840687347,
+      "bestEpoch": 12
+    },
+    {
+      "learningRate": 0.0022297217157477797,
+      "dropout": 0.3,
+      "weightDecay": 0.0002877352845007084,
+      "valAuroc": 0.9297948980835485,
+      "bestEpoch": 14
+    },
+    {
+      "learningRate": 0.0006353309749933137,
+      "dropout": 0.4,
+      "weightDecay": 0.0007415575271957046,
+      "valAuroc": 0.9244142776402867,
+      "bestEpoch": 12
+    },
+    {
+      "learningRate": 0.0016036685991738311,
+      "dropout": 0.4,
+      "weightDecay": 0.0005185713905447034,
+      "valAuroc": 0.9305255564627591,
+      "bestEpoch": 14
+    },
+    {
+      "learningRate": 0.00011210112399876545,
+      "dropout": 0.1,
+      "weightDecay": 0.00028794589587339853,
+      "valAuroc": 0.9102951766045575,
+      "bestEpoch": 11
+    },
+    {
+      "learningRate": 0.0001817459118418355,
+      "dropout": 0.1,
+      "weightDecay": 0.0001210381955338547,
+      "valAuroc": 0.917599917637858,
+      "bestEpoch": 11
+    },
+    {
+      "learningRate": 0.0002771473968728251,
+      "dropout": 0.5,
+      "weightDecay": 7.004456498012446e-05,
+      "valAuroc": 0.9198167855882969,
+      "bestEpoch": 14
+    },
+    {
+      "learningRate": 0.00011011122346235851,
+      "dropout": 0.1,
+      "weightDecay": 0.00021940616647630058,
+      "valAuroc": 0.9097473728085053,
+      "bestEpoch": 12
+    },
+    {
+      "learningRate": 0.0009036024158680012,
+      "dropout": 0.1,
+      "weightDecay": 0.00017012581665586313,
+      "valAuroc": 0.9281703819971419,
+      "bestEpoch": 13
+    },
+    {
+      "learningRate": 0.00036875529945204906,
+      "dropout": 0.3,
+      "weightDecay": 0.0009155259899264953,
+      "valAuroc": 0.9218937822298369,
+      "bestEpoch": 13
+    },
+    {
+      "learningRate": 0.0010295054174033035,
+      "dropout": 0.5,
+      "weightDecay": 0.0001999486851269563,
+      "valAuroc": 0.9274368584009309,
+      "bestEpoch": 14
+    }
+  ],
+  "best": {
+    "learningRate": 0.0016036685991738311,
+    "dropout": 0.4,
+    "weightDecay": 0.0005185713905447034,
+    "valAuroc": 0.9305255564627591,
+    "bestEpoch": 14
+  }
+}

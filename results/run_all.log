@@ -1,0 +1,330 @@
+
+======================================================================
+RUN  model=cnn  seed=0
+======================================================================
+model=cnn  seed=0  params=1,001,349  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.6388  val 0.7594  val macro-AUROC 0.8978
+  epoch   2  train 0.5483  val 0.6137  val macro-AUROC 0.9071
+  epoch   3  train 0.5245  val 0.5423  val macro-AUROC 0.9237
+  epoch   4  train 0.4989  val 0.5484  val macro-AUROC 0.9208
+  epoch   5  train 0.4871  val 0.5546  val macro-AUROC 0.9247
+  epoch   6  train 0.4734  val 0.5301  val macro-AUROC 0.9261
+  epoch   7  train 0.4616  val 0.5487  val macro-AUROC 0.9244
+  epoch   8  train 0.4520  val 0.5391  val macro-AUROC 0.9239
+  epoch   9  train 0.4441  val 0.5084  val macro-AUROC 0.9294
+  epoch  10  train 0.4319  val 0.5591  val macro-AUROC 0.9246
+  epoch  11  train 0.4200  val 0.5544  val macro-AUROC 0.9282
+  epoch  12  train 0.4150  val 0.5220  val macro-AUROC 0.9314
+  epoch  13  train 0.4014  val 0.5784  val macro-AUROC 0.9227
+  epoch  14  train 0.3998  val 0.5268  val macro-AUROC 0.9297
+  epoch  15  train 0.3890  val 0.5591  val macro-AUROC 0.9283
+  epoch  16  train 0.3751  val 0.5343  val macro-AUROC 0.9328
+  epoch  17  train 0.3676  val 0.6057  val macro-AUROC 0.9267
+  epoch  18  train 0.3518  val 0.6056  val macro-AUROC 0.9255
+  epoch  19  train 0.3444  val 0.5570  val macro-AUROC 0.9279
+  epoch  20  train 0.3307  val 0.6349  val macro-AUROC 0.9240
+  epoch  21  train 0.3264  val 0.5841  val macro-AUROC 0.9266
+  epoch  22  train 0.3073  val 0.6260  val macro-AUROC 0.9223
+  epoch  23  train 0.2940  val 0.6092  val macro-AUROC 0.9209
+  epoch  24  train 0.2835  val 0.6314  val macro-AUROC 0.9232
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9328 at epoch 16
+TEST macro-AUROC 0.9289   (3.4 min)
+  NORM   0.9461
+  MI     0.9288
+  STTC   0.9340
+  CD     0.9253
+  HYP    0.9105
+wrote results/cnn_seed0.json
+
+======================================================================
+RUN  model=cnn  seed=1
+======================================================================
+model=cnn  seed=1  params=1,001,349  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.6706  val 0.6298  val macro-AUROC 0.8945
+  epoch   2  train 0.5700  val 0.5644  val macro-AUROC 0.9118
+  epoch   3  train 0.5275  val 0.6212  val macro-AUROC 0.9105
+  epoch   4  train 0.5063  val 0.6319  val macro-AUROC 0.9124
+  epoch   5  train 0.4913  val 0.6177  val macro-AUROC 0.9134
+  epoch   6  train 0.4756  val 0.5362  val macro-AUROC 0.9220
+  epoch   7  train 0.4675  val 0.6153  val macro-AUROC 0.9218
+  epoch   8  train 0.4543  val 0.5334  val macro-AUROC 0.9261
+  epoch   9  train 0.4487  val 0.5390  val macro-AUROC 0.9302
+  epoch  10  train 0.4377  val 0.5688  val macro-AUROC 0.9260
+  epoch  11  train 0.4276  val 0.5599  val macro-AUROC 0.9264
+  epoch  12  train 0.4187  val 0.5311  val macro-AUROC 0.9289
+  epoch  13  train 0.4084  val 0.5103  val macro-AUROC 0.9297
+  epoch  14  train 0.4016  val 0.5862  val macro-AUROC 0.9217
+  epoch  15  train 0.3964  val 0.5750  val macro-AUROC 0.9291
+  epoch  16  train 0.3826  val 0.5293  val macro-AUROC 0.9294
+  epoch  17  train 0.3708  val 0.6359  val macro-AUROC 0.9258
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9302 at epoch 9
+TEST macro-AUROC 0.9261   (2.8 min)
+  NORM   0.9474
+  MI     0.9254
+  STTC   0.9366
+  CD     0.9231
+  HYP    0.8981
+wrote results/cnn_seed1.json
+
+======================================================================
+RUN  model=cnn  seed=2
+======================================================================
+model=cnn  seed=2  params=1,001,349  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.6551  val 0.6837  val macro-AUROC 0.8917
+  epoch   2  train 0.5613  val 0.5581  val macro-AUROC 0.9161
+  epoch   3  train 0.5266  val 0.6719  val macro-AUROC 0.9108
+  epoch   4  train 0.5005  val 0.5837  val macro-AUROC 0.9188
+  epoch   5  train 0.4877  val 0.5988  val macro-AUROC 0.9180
+  epoch   6  train 0.4724  val 0.5422  val macro-AUROC 0.9275
+  epoch   7  train 0.4652  val 0.5870  val macro-AUROC 0.9177
+  epoch   8  train 0.4537  val 0.5610  val macro-AUROC 0.9267
+  epoch   9  train 0.4438  val 0.5309  val macro-AUROC 0.9255
+  epoch  10  train 0.4391  val 0.5523  val macro-AUROC 0.9258
+  epoch  11  train 0.4294  val 0.5666  val macro-AUROC 0.9286
+  epoch  12  train 0.4172  val 0.5087  val macro-AUROC 0.9297
+  epoch  13  train 0.4085  val 0.5192  val macro-AUROC 0.9330
+  epoch  14  train 0.4012  val 0.5814  val macro-AUROC 0.9298
+  epoch  15  train 0.3887  val 0.5436  val macro-AUROC 0.9299
+  epoch  16  train 0.3819  val 0.5327  val macro-AUROC 0.9315
+  epoch  17  train 0.3726  val 0.5234  val macro-AUROC 0.9300
+  epoch  18  train 0.3648  val 0.5406  val macro-AUROC 0.9302
+  epoch  19  train 0.3518  val 0.5610  val macro-AUROC 0.9310
+  epoch  20  train 0.3392  val 0.6239  val macro-AUROC 0.9235
+  epoch  21  train 0.3302  val 0.6227  val macro-AUROC 0.9258
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9330 at epoch 13
+TEST macro-AUROC 0.9280   (3.5 min)
+  NORM   0.9441
+  MI     0.9334
+  STTC   0.9342
+  CD     0.9225
+  HYP    0.9057
+wrote results/cnn_seed2.json
+
+======================================================================
+RUN  model=rnn  seed=0
+======================================================================
+model=rnn  seed=0  params=971,141  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.7365  val 0.6951  val macro-AUROC 0.8795
+  epoch   2  train 0.6179  val 0.6730  val macro-AUROC 0.8942
+  epoch   3  train 0.5731  val 0.6160  val macro-AUROC 0.9063
+  epoch   4  train 0.5410  val 0.5536  val macro-AUROC 0.9168
+  epoch   5  train 0.5182  val 0.5877  val macro-AUROC 0.9152
+  epoch   6  train 0.5040  val 0.5534  val macro-AUROC 0.9171
+  epoch   7  train 0.4905  val 0.5361  val macro-AUROC 0.9212
+  epoch   8  train 0.4848  val 0.5412  val macro-AUROC 0.9243
+  epoch   9  train 0.4667  val 0.5482  val macro-AUROC 0.9231
+  epoch  10  train 0.4613  val 0.5528  val macro-AUROC 0.9211
+  epoch  11  train 0.4493  val 0.5434  val macro-AUROC 0.9248
+  epoch  12  train 0.4420  val 0.5301  val macro-AUROC 0.9250
+  epoch  13  train 0.4346  val 0.5605  val macro-AUROC 0.9235
+  epoch  14  train 0.4208  val 0.5389  val macro-AUROC 0.9249
+  epoch  15  train 0.4142  val 0.5529  val macro-AUROC 0.9241
+  epoch  16  train 0.4047  val 0.5967  val macro-AUROC 0.9204
+  epoch  17  train 0.3930  val 0.5629  val macro-AUROC 0.9251
+  epoch  18  train 0.3858  val 0.6213  val macro-AUROC 0.9215
+  epoch  19  train 0.3824  val 0.6370  val macro-AUROC 0.9210
+  epoch  20  train 0.3668  val 0.5569  val macro-AUROC 0.9236
+  epoch  21  train 0.3586  val 0.5581  val macro-AUROC 0.9245
+  epoch  22  train 0.3447  val 0.5577  val macro-AUROC 0.9268
+  epoch  23  train 0.3354  val 0.5928  val macro-AUROC 0.9223
+  epoch  24  train 0.3276  val 0.6342  val macro-AUROC 0.9230
+  epoch  25  train 0.3129  val 0.6622  val macro-AUROC 0.9233
+  epoch  26  train 0.3041  val 0.6070  val macro-AUROC 0.9232
+  epoch  27  train 0.2898  val 0.6364  val macro-AUROC 0.9219
+  epoch  28  train 0.2776  val 0.6841  val macro-AUROC 0.9219
+  epoch  29  train 0.2682  val 0.7288  val macro-AUROC 0.9181
+  epoch  30  train 0.2546  val 0.7557  val macro-AUROC 0.9196
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9268 at epoch 22
+TEST macro-AUROC 0.9256   (3.7 min)
+  NORM   0.9477
+  MI     0.9172
+  STTC   0.9356
+  CD     0.9240
+  HYP    0.9037
+wrote results/rnn_seed0.json
+
+======================================================================
+RUN  model=rnn  seed=1
+======================================================================
+model=rnn  seed=1  params=971,141  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.7337  val 0.6973  val macro-AUROC 0.8764
+  epoch   2  train 0.6041  val 0.6690  val macro-AUROC 0.8946
+  epoch   3  train 0.5607  val 0.5986  val macro-AUROC 0.9088
+  epoch   4  train 0.5314  val 0.5917  val macro-AUROC 0.9136
+  epoch   5  train 0.5098  val 0.5997  val macro-AUROC 0.9155
+  epoch   6  train 0.4978  val 0.5609  val macro-AUROC 0.9163
+  epoch   7  train 0.4804  val 0.5700  val macro-AUROC 0.9178
+  epoch   8  train 0.4709  val 0.5607  val macro-AUROC 0.9246
+  epoch   9  train 0.4662  val 0.5363  val macro-AUROC 0.9257
+  epoch  10  train 0.4495  val 0.5561  val macro-AUROC 0.9221
+  epoch  11  train 0.4417  val 0.5339  val macro-AUROC 0.9277
+  epoch  12  train 0.4322  val 0.5604  val macro-AUROC 0.9197
+  epoch  13  train 0.4231  val 0.6263  val macro-AUROC 0.9180
+  epoch  14  train 0.4181  val 0.5602  val macro-AUROC 0.9253
+  epoch  15  train 0.4067  val 0.5370  val macro-AUROC 0.9264
+  epoch  16  train 0.3954  val 0.5845  val macro-AUROC 0.9234
+  epoch  17  train 0.3827  val 0.5335  val macro-AUROC 0.9253
+  epoch  18  train 0.3752  val 0.6071  val macro-AUROC 0.9265
+  epoch  19  train 0.3623  val 0.5874  val macro-AUROC 0.9238
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9277 at epoch 11
+TEST macro-AUROC 0.9226   (2.3 min)
+  NORM   0.9444
+  MI     0.9147
+  STTC   0.9355
+  CD     0.9163
+  HYP    0.9023
+wrote results/rnn_seed1.json
+
+======================================================================
+RUN  model=rnn  seed=2
+======================================================================
+model=rnn  seed=2  params=971,141  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.7360  val 0.6556  val macro-AUROC 0.8837
+  epoch   2  train 0.6115  val 0.6148  val macro-AUROC 0.8937
+  epoch   3  train 0.5611  val 0.6098  val macro-AUROC 0.9084
+  epoch   4  train 0.5386  val 0.5844  val macro-AUROC 0.9107
+  epoch   5  train 0.5186  val 0.5500  val macro-AUROC 0.9170
+  epoch   6  train 0.4996  val 0.5491  val macro-AUROC 0.9191
+  epoch   7  train 0.4881  val 0.5551  val macro-AUROC 0.9206
+  epoch   8  train 0.4774  val 0.5613  val macro-AUROC 0.9204
+  epoch   9  train 0.4648  val 0.5726  val macro-AUROC 0.9198
+  epoch  10  train 0.4584  val 0.5361  val macro-AUROC 0.9220
+  epoch  11  train 0.4492  val 0.5317  val macro-AUROC 0.9256
+  epoch  12  train 0.4401  val 0.5161  val macro-AUROC 0.9277
+  epoch  13  train 0.4341  val 0.5372  val macro-AUROC 0.9248
+  epoch  14  train 0.4219  val 0.5793  val macro-AUROC 0.9213
+  epoch  15  train 0.4154  val 0.5376  val macro-AUROC 0.9254
+  epoch  16  train 0.4018  val 0.5748  val macro-AUROC 0.9243
+  epoch  17  train 0.3940  val 0.6193  val macro-AUROC 0.9222
+  epoch  18  train 0.3827  val 0.5495  val macro-AUROC 0.9266
+  epoch  19  train 0.3739  val 0.5386  val macro-AUROC 0.9278
+  epoch  20  train 0.3670  val 0.5880  val macro-AUROC 0.9225
+  epoch  21  train 0.3527  val 0.5615  val macro-AUROC 0.9272
+  epoch  22  train 0.3423  val 0.5868  val macro-AUROC 0.9235
+  epoch  23  train 0.3275  val 0.6254  val macro-AUROC 0.9241
+  epoch  24  train 0.3196  val 0.5928  val macro-AUROC 0.9252
+  epoch  25  train 0.3094  val 0.6960  val macro-AUROC 0.9220
+  epoch  26  train 0.2969  val 0.7016  val macro-AUROC 0.9221
+  epoch  27  train 0.2826  val 0.7088  val macro-AUROC 0.9209
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9278 at epoch 19
+TEST macro-AUROC 0.9237   (3.2 min)
+  NORM   0.9435
+  MI     0.9172
+  STTC   0.9375
+  CD     0.9207
+  HYP    0.8994
+wrote results/rnn_seed2.json
+
+======================================================================
+RUN  model=transformer  seed=0
+======================================================================
+/Users/festuskahunla/Desktop/Drexel/Summer/Deep Learning/project/ecg-compare/src/models.py:122: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=numLayers)
+model=transformer  seed=0  params=993,765  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.6770  val 0.6758  val macro-AUROC 0.9004
+  epoch   2  train 0.5672  val 0.7343  val macro-AUROC 0.9059
+  epoch   3  train 0.5308  val 0.5682  val macro-AUROC 0.9197
+  epoch   4  train 0.5050  val 0.5489  val macro-AUROC 0.9222
+  epoch   5  train 0.4883  val 0.5290  val macro-AUROC 0.9257
+  epoch   6  train 0.4637  val 0.5588  val macro-AUROC 0.9185
+  epoch   7  train 0.4556  val 0.5399  val macro-AUROC 0.9249
+  epoch   8  train 0.4283  val 0.5953  val macro-AUROC 0.9179
+  epoch   9  train 0.4199  val 0.6197  val macro-AUROC 0.9198
+  epoch  10  train 0.3960  val 0.6425  val macro-AUROC 0.9155
+  epoch  11  train 0.3757  val 0.6126  val macro-AUROC 0.9188
+  epoch  12  train 0.3651  val 0.6139  val macro-AUROC 0.9185
+  epoch  13  train 0.3371  val 0.6823  val macro-AUROC 0.9158
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9257 at epoch 5
+TEST macro-AUROC 0.9169   (2.3 min)
+  NORM   0.9365
+  MI     0.9059
+  STTC   0.9248
+  CD     0.9133
+  HYP    0.9039
+wrote results/transformer_seed0.json
+
+======================================================================
+RUN  model=transformer  seed=1
+======================================================================
+/Users/festuskahunla/Desktop/Drexel/Summer/Deep Learning/project/ecg-compare/src/models.py:122: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=numLayers)
+model=transformer  seed=1  params=993,765  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.6712  val 0.5824  val macro-AUROC 0.9073
+  epoch   2  train 0.5697  val 0.5935  val macro-AUROC 0.9121
+  epoch   3  train 0.5350  val 0.6202  val macro-AUROC 0.9164
+  epoch   4  train 0.5062  val 0.5828  val macro-AUROC 0.9141
+  epoch   5  train 0.4796  val 0.5347  val macro-AUROC 0.9230
+  epoch   6  train 0.4643  val 0.5388  val macro-AUROC 0.9228
+  epoch   7  train 0.4488  val 0.5802  val macro-AUROC 0.9206
+  epoch   8  train 0.4342  val 0.5733  val macro-AUROC 0.9191
+  epoch   9  train 0.4114  val 0.6169  val macro-AUROC 0.9188
+  epoch  10  train 0.4001  val 0.5686  val macro-AUROC 0.9192
+  epoch  11  train 0.3803  val 0.6226  val macro-AUROC 0.9161
+  epoch  12  train 0.3624  val 0.6497  val macro-AUROC 0.9196
+  epoch  13  train 0.3344  val 0.6488  val macro-AUROC 0.9173
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9230 at epoch 5
+TEST macro-AUROC 0.9144   (2.3 min)
+  NORM   0.9380
+  MI     0.9029
+  STTC   0.9273
+  CD     0.9120
+  HYP    0.8917
+wrote results/transformer_seed1.json
+
+======================================================================
+RUN  model=transformer  seed=2
+======================================================================
+/Users/festuskahunla/Desktop/Drexel/Summer/Deep Learning/project/ecg-compare/src/models.py:122: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=numLayers)
+model=transformer  seed=2  params=993,765  device=mps
+train=17084  val=2146  test=2158
+  epoch   1  train 0.6712  val 0.6969  val macro-AUROC 0.9010
+  epoch   2  train 0.5674  val 0.6044  val macro-AUROC 0.9046
+  epoch   3  train 0.5320  val 0.5504  val macro-AUROC 0.9200
+  epoch   4  train 0.5014  val 0.5561  val macro-AUROC 0.9182
+  epoch   5  train 0.4838  val 0.5851  val macro-AUROC 0.9212
+  epoch   6  train 0.4660  val 0.5402  val macro-AUROC 0.9252
+  epoch   7  train 0.4479  val 0.5325  val macro-AUROC 0.9243
+  epoch   8  train 0.4307  val 0.5774  val macro-AUROC 0.9218
+  epoch   9  train 0.4094  val 0.5818  val macro-AUROC 0.9212
+  epoch  10  train 0.3961  val 0.6059  val macro-AUROC 0.9211
+  epoch  11  train 0.3754  val 0.6027  val macro-AUROC 0.9167
+  epoch  12  train 0.3532  val 0.6039  val macro-AUROC 0.9168
+  epoch  13  train 0.3377  val 0.7092  val macro-AUROC 0.9190
+  epoch  14  train 0.3162  val 0.6626  val macro-AUROC 0.9166
+  early stop: no val improvement for 8 epochs
+
+best val macro-AUROC 0.9252 at epoch 6
+TEST macro-AUROC 0.9192   (2.5 min)
+  NORM   0.9416
+  MI     0.9105
+  STTC   0.9320
+  CD     0.9126
+  HYP    0.8992
+wrote results/transformer_seed2.json
+
+ALL RUNS COMPLETE

@@ -1,0 +1,3 @@
+% !TEX root = ../main.tex
+\section{Conclusion}
+Under a controlled protocol (matched $\sim$1M-parameter budgets, identical data and folds, identical optimization, validation-only model selection, three seeds, and an equal hyperparameter search budget), the 1-D CNN is the best architecture for multi-label ECG diagnosis on PTB-XL at 0.9287 $\pm$ 0.0003 test macro-AUROC, followed by the BiLSTM and the Transformer. All three exceed the 0.90 project goal and approach the published 0.93 benchmark. The CNN also offers the lowest inference cost. Equal tuning effort does not change the ordering, and a single lead retains $\sim$92\% of twelve-lead performance for every architecture. For ECG screening at this data and compute scale, convolutions remain the right default.

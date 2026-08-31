@@ -1,0 +1,23 @@
+[
+  {
+    "model": "cnn",
+    "params": 1001349,
+    "forwardMs": 12.421227048616856,
+    "trainStepMs": 53.09053959790617,
+    "singleEcgMs": 0.9129583486355841
+  },
+  {
+    "model": "rnn",
+    "params": 971141,
+    "forwardMs": 19.449543743394315,
+    "trainStepMs": 61.780181247740984,
+    "singleEcgMs": 3.173520846758038
+  },
+  {
+    "model": "transformer",
+    "params": 993765,
+    "forwardMs": 16.008104209322482,
+    "trainStepMs": 61.75221670418978,
+    "singleEcgMs": 1.084089546930045
+  }
+]

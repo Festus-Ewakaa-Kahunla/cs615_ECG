@@ -1,0 +1,97 @@
+% !TEX root = ../main.tex
+\section{Results}
+
+\subsection{Main comparison}
+Table~\ref{tab:main} reports test macro-AUROC under both protocols. All three architectures exceed the 0.90 goal under both. The CNN is best (0.9287 tuned), the BiLSTM second ($-$0.005), and the Transformer third ($-$0.012). The CNN--RNN gap is roughly $3\times$ the seed standard deviation and the CNN--Transformer gap roughly $5\times$, so the ordering is statistically meaningful though practically small.
+
+\begin{table}[t]
+\centering
+\caption{Test macro-AUROC on the official test fold (mean $\pm$ std over 3 seeds).}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+model & params & shared & tuned (equal search) \\
+\midrule
+CNN & 1{,}001{,}349 & \textbf{0.9277 $\pm$ 0.0012} & \textbf{0.9287 $\pm$ 0.0003} \\
+BiLSTM & 971{,}141 & 0.9240 $\pm$ 0.0012 & 0.9240 $\pm$ 0.0012 \\
+Transformer & 993{,}765 & 0.9168 $\pm$ 0.0020 & 0.9169 $\pm$ 0.0018 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The central fairness question, whether the Transformer would catch up given equal tuning effort, is answered empirically: \textbf{no}. Equal search moved no architecture's mean by more than 0.001, and the ranking is unchanged. The comparison is therefore not an artifact of tuning asymmetry, at least at this search size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{comparison_curves.png}
+\caption{Training loss (left) and validation macro-AUROC (right) for one tuned run per architecture. The dashed line marks the 0.90 project goal; all models cross it within roughly three epochs.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Per-class behavior}
+Table~\ref{tab:perclass} breaks the tuned results down by finding. Every architecture is weakest on HYP, the rarest class (despite the class-weighted loss), indicating that label scarcity, not architecture, is the binding constraint there. The CNN's overall advantage comes mainly from MI ($+$0.013 over the BiLSTM), consistent with infarction being diagnosed from local waveform morphology, which is precisely the convolutional inductive bias. The BiLSTM is essentially tied with the CNN on STTC and NORM.
+
+\begin{table}[t]
+\centering
+\caption{Per-class test AUROC, tuned protocol (mean over 3 seeds).}
+\label{tab:perclass}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+model & NORM & MI & STTC & CD & HYP \\
+\midrule
+CNN & 0.9463 & \textbf{0.9308} & 0.9349 & \textbf{0.9228} & \textbf{0.9084} \\
+BiLSTM & 0.9440 & 0.9176 & 0.9348 & 0.9187 & 0.9046 \\
+Transformer & 0.9386 & 0.9054 & 0.9261 & 0.9160 & 0.8983 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computational cost}
+Because wall-clock during the sweep can be contaminated by co-running jobs, cost was measured separately with each model in isolation (Apple M3 Max GPU, batch 128, 20 timed repeats after warm-up). Table~\ref{tab:cost} shows the CNN is also the cheapest model: fastest training step and $3.5\times$ lower single-recording latency than the BiLSTM, whose recurrence cannot be parallelized across time at inference. For a screening deployment, accuracy and cost point to the same architecture.
+
+\begin{table}[t]
+\centering
+\caption{Isolated cost benchmark (batch 128 unless noted).}
+\label{tab:cost}
+\begin{tabular}{lccc}
+\toprule
+model & forward (ms) & train step (ms) & one ECG (ms) \\
+\midrule
+CNN & \textbf{12.4} & \textbf{53.1} & \textbf{0.91} \\
+BiLSTM & 19.4 & 61.8 & 3.17 \\
+Transformer & 16.0 & 61.8 & 1.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Single-lead ``smartwatch'' experiment}
+Wearable devices record roughly one lead, not twelve. Two versions of this question give very different answers. Naively \emph{masking} eleven leads at test time on the trained 12-lead CNN collapses performance to 0.5626 macro-AUROC (lead II; best single lead V5 at 0.6548), but this measures out-of-distribution brittleness, since the model never saw zeroed channels in training, and should not be quoted as the single-lead result. \emph{Retraining} each architecture from scratch on lead II alone gives the honest answer (Table~\ref{tab:lead}): every architecture retains approximately 92\% of its 12-lead score, losing about 7 AUROC points. The retention rate is architecture-independent, which suggests the penalty reflects the information content of a single lead rather than any model family's ability to exploit it. MI and HYP degrade most, both findings whose clinical criteria are spread across multiple leads.
+
+\begin{table}[t]
+\centering
+\caption{Single-lead experiment: retrained on lead II (seed 0).}
+\label{tab:lead}
+\begin{tabular}{lccc}
+\toprule
+model & 12 leads & lead II & retained \\
+\midrule
+CNN & 0.9277 & \textbf{0.8549} & 92.1\% \\
+BiLSTM & 0.9240 & 0.8518 & 92.2\% \\
+Transformer & 0.9168 & 0.8474 & 92.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Qualitative check: saliency}
+As a sanity check that the models attend to clinically sensible signal regions, Figure~\ref{fig:saliency} shows gradient$\times$input saliency for the CNN's most confident correct test example of each class, overlaid on lead II. Salience concentrates on the R-peaks and, for conduction disturbance, on the widened QRS complexes, the same features a human reader would examine.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{saliency_cnn_seed0.png}
+\caption{Gradient$\times$input saliency (CNN, seed 0), lead II, most confident true positive per class. Brighter markers indicate samples with more influence on the class logit.}
+\label{fig:saliency}
+\end{figure}

@@ -1,0 +1,9 @@
+% !TEX root = ../main.tex
+\section{Related Work}
+\textbf{Wagner et al.\ (2020)} published PTB-XL, a dataset of 21{,}837 clinical 12-lead ECGs from 18{,}885 patients, annotated by up to two cardiologists and distributed with official patient-disjoint cross-validation folds \cite{wagner2020}; version 1.0.3 used here contains 21{,}799 records from 18{,}869 patients after duplicate removal. I use the dataset, its SCP-code-to-superclass label mapping, and the official folds unchanged.
+
+\textbf{Strodthoff et al.\ (2021)} benchmarked deep learning models on PTB-XL and established the evaluation protocol for the superdiagnostic task (macro-AUROC on the official test fold), reaching approximately 0.93 with convolutional architectures \cite{strodthoff2021}. I adopt their task definition, split convention, and metric, which makes my numbers directly comparable to published results.
+
+\textbf{Hannun et al.\ (2019)} showed that a deep 1-D CNN can exceed average cardiologist performance on arrhythmia detection from single-lead ambulatory ECG \cite{hannun2019}, both proving that this model class reaches clinical grade and motivating my single-lead experiment.
+
+The three architecture families follow standard designs: stacked 1-D convolutions for the CNN, bidirectional LSTM \cite{hochreiter1997} for the RNN, and a Transformer encoder with sinusoidal positional encoding \cite{vaswani2017}.
